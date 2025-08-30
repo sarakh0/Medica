@@ -125,15 +125,17 @@
 @media only screen and (min-width: 768px) {
 
     /* BASE STYLES */
-    
     .footer-contact-info {
         flex-wrap: nowrap;
     }
-
     footer .facebook p{
         max-width: 95%;
     } 
-    
+
+    /* HOME PAGE */
+    .video-background {
+        height: 430px;
+    }    
 }
 
 /* Large devices (laptops/desktops, 900px and up) */
@@ -260,6 +262,6 @@
 @media only screen and (min-width: 1300px) {
     /* HOME PAGE */
     .video-background {
-        height: 500px;
+        height: 520px;
     }
 }
