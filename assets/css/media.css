@@ -1,4 +1,4 @@
-/* Extra extra small */
+/* Extra small 450px and down */
 @media only screen and (max-width: 450px){
     .download-btns {
         flex-direction: column;
@@ -32,7 +32,8 @@
     
 }
 
-@media screen and (max-width:800px) {  /* 800 and down, side bar nav */
+ /* 800px and down, side bar nav */
+@media screen and (max-width:800px) {
 
     /* services drop down - hide on mobile */
     .drop-down {
@@ -87,14 +88,15 @@
     }
 }
 
-@media screen and (min-width:800px) {  /* 800 and up, align drop down icon with header */
+/* 800px and up, align drop down icon with header */
+@media screen and (min-width:800px) { 
 
     #services-header a { /* aligns the icon with the header */
         display: flex
     }
 }
 
-/* Small devices (portrait tablets and large phones, 600px and up) */
+/* Small devices 600px and up */
 @media only screen and (min-width: 600px) {
 
     /* BASE STYLES */
@@ -121,7 +123,7 @@
     }
 }
 
-/* Medium devices (landscape tablets, 768px and up) */
+/* Medium devices 768px and up */
 @media only screen and (min-width: 768px) {
 
     /* BASE STYLES */
@@ -138,7 +140,7 @@
     }    
 }
 
-/* Large devices (laptops/desktops, 900px and up) */
+/* Large devices 900px and up */
 @media only screen and (min-width: 900px) {
     
     /* BASE STYLES */
@@ -237,7 +239,6 @@
     /* BASE STYLES */
     main {
         margin-inline: 15vw;
-        /* margin-block: 0;         */
     }
     footer {
         padding-inline: 15vw;
@@ -258,7 +259,7 @@
     }
 }
 
-/* Extra large devices (large laptops and desktops, 1200px and up) */
+/* Extra large devices 1300px and up */
 @media only screen and (min-width: 1300px) {
     /* HOME PAGE */
     .video-background {

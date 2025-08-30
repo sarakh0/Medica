@@ -69,6 +69,7 @@
             
         <h1 class="page-title" data-i18n="transfer-header">Transfer Your Prescriptions</h1>
     </header>
+
     <aside class="lang-text-buttons">
         <div class="lang-menu">
             <div class="selected-lang" onclick="toggleElement()">
@@ -93,56 +94,53 @@
         </div> 
     </aside>
 
-    <!-- main content apart from header and footer -->
-    <main>
-        <div id="text">
-            <h3 class="preForm" data-i18n="transfer-desc">
-                Looking to become a patient at Medica Pharmacy? We'd love to have you. 
-                <br/>
-                Complete the form below, and we will take care of the rest! A member of our team will contact you to verify the details
-            </h3>
-
-            <form class="form" method="post" action="php/formHandler.php">
-                <fieldset>
-                    <input type="hidden" name="form_type" value="transfer">
-                    <legend data-i18n="transfer-form">Transfer Request Form</legend>
-                    <label data-i18n="transfer-firstname">First Name:</label>
-                    <input type="text" name="firstname" placeholder="First Name" data-i18n-placeholder="transfer-placeholder-first" required>
-                    <br/>
-
-                    <label data-i18n="transfer-lastname">Last Name:</label>
-                    <input type="text" name="lastname" placeholder="Last Name" data-i18n-placeholder="transfer-placeholder-last" required>
-                    <br/>
-
-                    <label data-i18n="transfer-phone">Phone Number</label>
-                    <input type="tel" name="phonenumber" placeholder="xxx-xxx-xxxx" data-i18n-placeholder="transfer-placeholder-number"  pattern="^(\d{3}-\d{3}-\d{4}|\d{10})$" required>
-
-                    <br/> 
-
-                    <label data-i18n="transfer-DOB">Date Of Birth</label>
-                    <input type="date" name="dob" required>
-                    
-                    <br/>
-
-                    <label data-i18n="transfer-pharmName">Name of Current Pharmacy</label>
-                    <input type="text" name="pharmName" placeholder="Medica Pharmacy on Erie" required>
-
-                    <label data-i18n="transfer-currentNum">Phone Number of Current Pharmacy</label>
-                    <input type="tel" name="currentNum" placeholder="xxx-xxx-xxxx"  pattern="^(\d{3}-\d{3}-\d{4}|\d{10})$" required>
-
-                    <br/>
-                    <label data-i18n="transfer-comments">Additional comments or instructions:</label>
-                    <textarea name="message" rows="4" placeholder="Ex.Please fill [prescription] for pick up" data-i18n-placeholder="transfer-placeholder-comments"></textarea>
-                    <br/>
-                </fieldset>
-                <div class="g-recaptcha" data-sitekey="6Lf8IoMrAAAAAMdBDIKbS1B-M-S9aP4xgtzUQZ9Q"></div>
-                <input class="btn" type="submit" value="Submit" data-i18n="button-send">
-                <input class="btn" type="reset" value="Reset" data-i18n-value="button-reset">
-                <p class="hidden success-message"></p>            
-            </form> 
-            <p data-i18n="confidentiality">All personal information is kept strictly confidential.</p>
+    <!-- Main content apart from header and footer -->
+    <main id="text">   
+        <h3 class="preForm" data-i18n="transfer-desc">
+            Looking to become a patient at Medica Pharmacy? We'd love to have you. 
             <br/>
-        </div>
+            Complete the form below, and we will take care of the rest! A member of our team will contact you to verify the details
+        </h3>
+        <!-- transfer request form -->
+        <form class="form" method="post" action="php/formHandler.php">
+            <fieldset>
+                <input type="hidden" name="form_type" value="transfer">
+                <legend data-i18n="transfer-form">Transfer Request Form</legend>
+                <label data-i18n="transfer-firstname">First Name:</label>
+                <input type="text" name="firstname" placeholder="First Name" data-i18n-placeholder="transfer-placeholder-first" required>
+                <br/>
+
+                <label data-i18n="transfer-lastname">Last Name:</label>
+                <input type="text" name="lastname" placeholder="Last Name" data-i18n-placeholder="transfer-placeholder-last" required>
+                <br/>
+
+                <label data-i18n="transfer-phone">Phone Number</label>
+                <input type="tel" name="phonenumber" placeholder="xxx-xxx-xxxx" data-i18n-placeholder="transfer-placeholder-number"  pattern="^(\d{3}-\d{3}-\d{4}|\d{10})$" required>
+
+                <br/> 
+
+                <label data-i18n="transfer-DOB">Date Of Birth</label>
+                <input type="date" name="dob" required>
+                
+                <br/>
+
+                <label data-i18n="transfer-pharmName">Name of Current Pharmacy</label>
+                <input type="text" name="pharmName" placeholder="Medica Pharmacy on Erie" required>
+
+                <label data-i18n="transfer-currentNum">Phone Number of Current Pharmacy</label>
+                <input type="tel" name="currentNum" placeholder="xxx-xxx-xxxx"  pattern="^(\d{3}-\d{3}-\d{4}|\d{10})$" required>
+
+                <br/>
+                <label data-i18n="transfer-comments">Additional comments or instructions:</label>
+                <textarea name="message" rows="4" placeholder="Ex.Please fill [prescription] for pick up" data-i18n-placeholder="transfer-placeholder-comments"></textarea>
+                <br/>
+            </fieldset>
+            <div class="g-recaptcha" data-sitekey="6Lf8IoMrAAAAAMdBDIKbS1B-M-S9aP4xgtzUQZ9Q"></div>
+            <input class="btn" type="submit" value="Submit" data-i18n="button-send">
+            <input class="btn" type="reset" value="Reset" data-i18n-value="button-reset">
+            <p class="hidden success-message"></p>            
+        </form> 
+        <p data-i18n="confidentiality">All personal information is kept strictly confidential.</p>
     </main>
 
     <footer class="footer" id="text">

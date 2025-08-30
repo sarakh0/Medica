@@ -69,6 +69,7 @@
             
         <h1 class="page-title" data-i18n="refill-header">Refill Your Prescriptions</h1> 
     </header>
+
     <aside class="lang-text-buttons">
         <div class="lang-menu">
             <div class="selected-lang" onclick="toggleElement()">
@@ -93,52 +94,50 @@
         </div> 
     </aside>    
 
-    <!-- main content apart from header and footer -->
-    <main>
-        <div id="text">
-            <h3 class="preForm" data-i18n="refill-desc">
-                Refill your existing prescription by contacting the pharmacy or completing the form below.
-                <br>
-                Once we receive your request, a member of our pharmacy team will get in touch to confirm the details.
-            </h3>
+    <!-- Main content apart from header and footer -->
+    <main id="text">
+        <h3 class="preForm" data-i18n="refill-desc">
+            Refill your existing prescription by contacting the pharmacy or completing the form below.
+            <br>
+            Once we receive your request, a member of our pharmacy team will get in touch to confirm the details.
+        </h3>
+        <!-- refill request form -->
+        <form class="form" method="post" action="php/formHandler.php">
+            <fieldset>
+                <input type="hidden" name="form_type" value="refill">
 
-            <form class="form" method="post" action="php/formHandler.php">
-                <fieldset>
-                    <input type="hidden" name="form_type" value="refill">
+                <legend data-i18n="refill-form">Refill Request Form</legend>
+                <label data-i18n="refill-firstname">First Name</label>
+                <input type="text" name="firstname" placeholder="First Name" data-i18n-placeholder="refill-placeholder-first" required>
+                <br/>
 
-                    <legend data-i18n="refill-form">Refill Request Form</legend>
-                    <label data-i18n="refill-firstname">First Name</label>
-                    <input type="text" name="firstname" placeholder="First Name" data-i18n-placeholder="refill-placeholder-first" required>
-                    <br/>
+                <label data-i18n="refill-lastname">Last Name</label>
+                <input type="text" name="lastname" placeholder="Last Name" data-i18n-placeholder="refill-placeholder-last" required>
+                <br/>
 
-                    <label data-i18n="refill-lastname">Last Name</label>
-                    <input type="text" name="lastname" placeholder="Last Name" data-i18n-placeholder="refill-placeholder-last" required>
-                    <br/>
+                <label data-i18n="refill-phone">Phone Number</label>
+                <input type="tel" name="phonenumber" placeholder="xxx-xxx-xxxx"  pattern="^(\d{3}-\d{3}-\d{4}|\d{10})$" required>
 
-                    <label data-i18n="refill-phone">Phone Number</label>
-                    <input type="tel" name="phonenumber" placeholder="xxx-xxx-xxxx"  pattern="^(\d{3}-\d{3}-\d{4}|\d{10})$" required>
+                <br/> 
+                <label data-i18n="refill-rxNum">Rx Number(s)</label> 
+                <p data-i18n="rxNum-text">Please seperate different Rx numbers by comma</p>                 
+                <input type="text" name="rxnumber1" placeholder="1234567,1234568, ..." pattern="(\d{7})(,\d{7})*" required>
+                <br/>
+                <label data-i18n="refill-rxName">Prescription Name(s) (optional)</label>
+                <input type="text" name="rxname" placeholder="Ex.Ibuprofen 600mg" data-i18n-placeholder="refill-placeholder-rxName">
 
-                    <br/> 
-                    <label data-i18n="refill-rxNum">Rx Number(s)</label> 
-                    <p data-i18n="rxNum-text">Please seperate different Rx numbers by comma</p>                 
-                    <input type="text" name="rxnumber1" placeholder="1234567,1234568, ..." pattern="(\d{7})(,\d{7})*" required>
-                    <br/>
-                    <label data-i18n="refill-rxName">Prescription Name(s) (optional)</label>
-                    <input type="text" name="rxname" placeholder="Ex.Ibuprofen 600mg" data-i18n-placeholder="refill-placeholder-rxName">
-    
-                    <br/>
-                    <label data-i18n="refill-comments">Additional comments or instructions:</label>
-                    <textarea name="message" rows="4" placeholder="Ex.Please deliver before 5pm to [address]" data-i18n-placeholder="refill-placeholder-comments"></textarea>
-                    <br/>
-                </fieldset>
-                <div class="g-recaptcha" data-sitekey="6Lf8IoMrAAAAAMdBDIKbS1B-M-S9aP4xgtzUQZ9Q"></div>
-                <input class="btn" type="submit" value="Submit" data-i18n="button-send">
-                <input class="btn" type="reset" value="Reset" data-i18n-value="button-reset">
-                <p class="hidden success-message"></p>            
-            </form> 
-            <p data-i18n="confidentiality">All personal information is kept strictly confidential.</p>
-            <br/>
-        </div>
+                <br/>
+                <label data-i18n="refill-comments">Additional comments or instructions:</label>
+                <textarea name="message" rows="4" placeholder="Ex.Please deliver before 5pm to [address]" data-i18n-placeholder="refill-placeholder-comments"></textarea>
+                <br/>
+            </fieldset>
+            <div class="g-recaptcha" data-sitekey="6Lf8IoMrAAAAAMdBDIKbS1B-M-S9aP4xgtzUQZ9Q"></div>
+            <input class="btn" type="submit" value="Submit" data-i18n="button-send">
+            <input class="btn" type="reset" value="Reset" data-i18n-value="button-reset">
+            <p class="hidden success-message"></p>            
+        </form> 
+
+        <p data-i18n="confidentiality">All personal information is kept strictly confidential.</p>
     </main>
 
     <footer class="footer" id="text">

@@ -11,6 +11,7 @@
 </head>
 <body>
     <header> 
+        <!-- logo for mobile header and open side bar button -->
         <div class="mobile-header"> 
             <a href="index.html" class="logo-for-mobile"> 
                 <img src="assets/images/Logo1.png" alt="Medica Logo">
@@ -20,7 +21,8 @@
                 <img src="assets/images/menu.png" alt="menu">
             </button>
         </div>
-
+        
+        <!-- navigation bar -->
         <nav class="nav-bar">
             <a href="index.html" class="logo"> 
                 <img src="assets/images/Logo1.png" alt="Medica Logo" height="90px">
@@ -67,16 +69,12 @@
             </ul>
         </nav>
 
+        <!-- when clicking anywhere outside of nav bar -->
         <div id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
 
         <div class="video-background">
             <video 
-            class="background-video" 
-            autoplay 
-            loop 
-            muted 
-            playsinline
-            preload="auto">
+            class="background-video" autoplay loop muted playsinline preload="auto">
                 <source src="assets/images/medica-video.mp4" type="video/mp4"> 
                 Your browser does not support the video tag.
             </video>
@@ -85,6 +83,7 @@
         <h1 class="page-title" data-i18n="welcome-msg">Welcome to Medica Pharmacy!</h1>                     
     </header>
 
+    <!-- Language selector and text resize -->
     <aside class="lang-text-buttons">
         <div class="lang-menu">
             <div class="selected-lang" onclick="toggleElement()">
@@ -109,210 +108,213 @@
         </div> 
     </aside>
 
-    <!-- main content apart from header and footer -->
+    <!-- Main content apart from header and footer -->
     <main id="text">
-            <section class="contact-info">
-                <div class="address">
-                    <h2 data-i18n="address">Address</h2>
-                    <p>
-                        1210 Erie St East, 
-                        <br>
-                        Windsor, ON, Canada, N9A 3Z5
-                    </p>
-                    <a  data-i18n="get-directions" href="https://www.google.com/maps/dir/?api=1&destination=1210+Erie+St+E,+Windsor,+ON+N9A+3Z5" class="btn" target="_blank" rel="noopener noreferrer">
-                        Get Directions
-                    </a>
-                </div>
-                <div class="hours">
-                    <h2 data-i18n="store-hours">Store Hours</h2>
-                    <p data-i18n="store-hours-text"> <b>Mon - Fri:</b> 9am - 7pm <br> <b>Sat:</b> 9am - 4pm <br> <b>Sun:</b> 10am - 2pm</p>
-                </div>
-                <div class="contact-us">
-                    <h2 data-i18n="contact-us">Contact</h2>
-                    <p data-i18n="phone-fax"> <b>Phone: </b> <a href="tel:+15192557777">(519) 255-7777</a> <br> <b>Fax: </b> (519) 255-7778</p>
-                    <a data-i18n="email-us" href="mailto:medicarxwindsor@gmail.com" class="btn">Email Us</a>
-                </div>
-                <div class="facebook">
-                    <a href="https://www.facebook.com/profile.php?id=100057429557260" class="facebook-link" target="_blank" rel="noopener noreferrer">
-                        <img src="assets/images/Facebook_Logo_Primary.png" alt="Facebook Logo" height="50px" width="50px">
-                    </a>
-                    <p data-i18n="facebook-desc">
-                        Follow us on Facebook for 
-                       
-                        the latest updates,
-                        news, 
-                        
-                        and stories from 
-                        Medica 
-                        
-                        Pharmacy.
-                    </p>
-                </div>
-                                
-            </section>
-            
-            <section class="services-provided">
-                <h2 data-i18n="services-provided">Services Provided</h2>
-                <p data-i18n="services-desc">At Medica Pharmacy, we offer a range of health services tailored to your needs. From prescription refills to personalized consultations, explore what we can do for you.</p>
+        <!-- first section: address, hours, phone, fax, email, facebook -->
+        <section class="contact-info">
+            <div class="address">
+                <h2 data-i18n="address">Address</h2>
+                <p>
+                    1210 Erie St East, 
+                    <br>
+                    Windsor, ON, Canada, N9A 3Z5
+                </p>
+                <a  data-i18n="get-directions" href="https://www.google.com/maps/dir/?api=1&destination=1210+Erie+St+E,+Windsor,+ON+N9A+3Z5" class="btn" target="_blank" rel="noopener noreferrer">
+                    Get Directions
+                </a>
+            </div>
+            <div class="hours">
+                <h2 data-i18n="store-hours">Store Hours</h2>
+                <p data-i18n="store-hours-text"> <b>Mon - Fri:</b> 9am - 7pm <br> <b>Sat:</b> 9am - 4pm <br> <b>Sun:</b> 10am - 2pm</p>
+            </div>
+            <div class="contact-us">
+                <h2 data-i18n="contact-us">Contact</h2>
+                <p data-i18n="phone-fax"> <b>Phone: </b> <a href="tel:+15192557777">(519) 255-7777</a> <br> <b>Fax: </b> (519) 255-7778</p>
+                <a data-i18n="email-us" href="mailto:medicarxwindsor@gmail.com" class="btn">Email Us</a>
+            </div>
+            <div class="facebook">
+                <a href="https://www.facebook.com/profile.php?id=100057429557260" class="facebook-link" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/Facebook_Logo_Primary.png" alt="Facebook Logo" height="50px" width="50px">
+                </a>
+                <p data-i18n="facebook-desc">
+                    Follow us on Facebook for 
+                    
+                    the latest updates,
+                    news, 
+                    
+                    and stories from 
+                    Medica 
+                    
+                    Pharmacy.
+                </p>
+            </div>
+                            
+        </section>
+        
+        <!-- second section: our services -->
+        <section class="services-provided">
+            <h2 data-i18n="services-provided">Services Provided</h2>
+            <p data-i18n="services-desc">At Medica Pharmacy, we offer a range of health services tailored to your needs. From prescription refills to personalized consultations, explore what we can do for you.</p>
+            <ul>
+                <li><a data-i18n="service1" href="services.html#consultation">Pharmacist Consultation</a></li>
+                <li><a data-i18n="service2" href="services.html#minor-ailments">Minor Ailments Care</a></li>
+                <li><a data-i18n="service3" href="services.html#blood-pressure">Blood Pressure Readings</a></li>
+                <li><a data-i18n="service4" href="services.html#anticoagulation">Anticoagulation Management</a></li>
+                <li><a data-i18n="service5" href="services.html#blister-packs">Weekly Blister Packs</a></li>
+                <li><a data-i18n="service6" href="services.html#home-delivery">Free Home Delivery</a></li>
+                <li><a data-i18n="service7" href="services.html#compression">Compression Stockings & Socks</a></li>
+                <li><a data-i18n="service8" href="services.html#vaccinations">Vaccinations and Immunizations</a></li>
+                <li><a data-i18n="service9" href="services.html#multilingual">Multilingual Services</a></li>      
+            </ul>            
+
+            <div class="rx-btns">
+                <a data-i18n="refill" href="refill.html" class="btn">Refill Your Prescriptions</a>
+                <a data-i18n="transfer" href="transfer.html" class="btn">Transfer Your Prescriptions</a>
+            </div>
+
+        </section>
+
+        <!-- third section: mini about us -->
+        <section class="mini-about">
+            <div class="writing">
+                <h2 data-i18n="mini-about-title">Locally Owned, Locally Loved</h2>
+                <p data-i18n="mini-about-desc">Medica Pharmacy is proud to be locally owned and deeply rooted in the Erie Street and Italian community. We are blessed to be part of an amazing community filled with wonderful people, and we will always aim to further support and develop the community through our care and actions.
+                    <br>
+                    We look forward to welcoming you to the Medica family!
+                </p>
+                <h3 data-i18n="what-makes-us-diff">What Makes Us Different</h3>
                 <ul>
-                    <li><a data-i18n="service1" href="services.html#consultation">Pharmacist Consultation</a></li>
-                    <li><a data-i18n="service2" href="services.html#minor-ailments">Minor Ailments Care</a></li>
-                    <li><a data-i18n="service3" href="services.html#blood-pressure">Blood Pressure Readings</a></li>
-                    <li><a data-i18n="service4" href="services.html#anticoagulation">Anticoagulation Management</a></li>
-                    <li><a data-i18n="service5" href="services.html#blister-packs">Weekly Blister Packs</a></li>
-                    <li><a data-i18n="service6" href="services.html#home-delivery">Free Home Delivery</a></li>
-                    <li><a data-i18n="service7" href="services.html#compression">Compression Stockings & Socks</a></li>
-                    <li><a data-i18n="service8" href="services.html#vaccinations">Vaccinations and Immunizations</a></li>
-                    <li><a data-i18n="service9" href="services.html#multilingual">Multilingual Services</a></li>      
-                </ul>            
-                <!--have them all be button linking to the corresponding section in the services provided page-->
+                    <li data-i18n="what-1"><b>Fast Service:</b> New prescriptions are often ready within minutes.</li>
+                    <li data-i18n="what-2"><b>Personalized Care:</b> Our pharmacist takes the time to listen, answer your questions, and ensure you fully understand your medications.</li>
+                    <li data-i18n="what-3"><b>We’ll Come to You:</b> If you have a prescription but can’t make it to the pharmacy, we’ll come to you. Our team will pick up your script and deliver your medications once they’re ready.</li>
+                    <li data-i18n="what-4"><b>Always Here for You:</b> We’re open seven days a week, including holidays, so there’s always someone here to help when you need it.</li>
+                </ul>
+            </div>
+        </section>
 
-                <div class="rx-btns">
-                    <a data-i18n="refill" href="refill.html" class="btn">Refill Your Prescriptions</a>
-                    <a data-i18n="transfer" href="transfer.html" class="btn">Transfer Your Prescriptions</a>
+        <!-- fourth section: google reviews -->
+        <section class="review-section">
+            <h2 data-i18n="reviews">Reviews</h2>
+            <div class="reviews">
+                <div class="review">
+                <div class="head-review">
+                    <img src="assets/images/review-person.png" width="100px">
                 </div>
 
-            </section>
-            <section class="mini-about">
-                <div class="writing">
-                    <h2 data-i18n="mini-about-title">Locally Owned, Locally Loved</h2>
-                    <p data-i18n="mini-about-desc">Medica Pharmacy is proud to be locally owned and deeply rooted in the Erie Street and Italian community. We are blessed to be part of an amazing community filled with wonderful people, and we will always aim to further support and develop the community through our care and actions.
-                        <br>
-                        We look forward to welcoming you to the Medica family!
-                    </p>
-                    <h3 data-i18n="what-makes-us-diff">What Makes Us Different</h3>
-                    <ul>
-                        <li data-i18n="what-1"><b>Fast Service:</b> New prescriptions are often ready within minutes.</li>
-                        <li data-i18n="what-2"><b>Personalized Care:</b> Our pharmacist takes the time to listen, answer your questions, and ensure you fully understand your medications.</li>
-                        <li data-i18n="what-3"><b>We’ll Come to You:</b> If you have a prescription but can’t make it to the pharmacy, we’ll come to you. Our team will pick up your script and deliver your medications once they’re ready.</li>
-                        <li data-i18n="what-4"><b>Always Here for You:</b> We’re open seven days a week, including holidays, so there’s always someone here to help when you need it.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <section class="review-section">
-                <h2 data-i18n="reviews">Reviews</h2>
-                <div class="reviews">
-                    <div class="review">
-                    <div class="head-review">
-                        <img src="assets/images/review-person.png" width="100px">
+                <div class="body-review">
+                    <div class="name-review">Paula T</div>
+                    <div class="time-review">May, 2025</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
                     </div>
 
-                    <div class="body-review">
-                        <div class="name-review">Paula T</div>
-                        <div class="time-review">May, 2025</div>
-                        <div class="rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-
-                        <div class="desc-review">
-                            Frank, Amar,Jeremy and the entire staff were professional and compassionate and made us feel very comfortable coming from the states. I cannot say enough good about the service paid to us. Thank you all.
-                        </div>
-                    </div>
-                    </div>
-                    <div class="review">
-                    <div class="head-review">
-                        <img src="assets/images/review-person.png" width="100px">                    
-                    </div>
-
-                    <div class="body-review" id="long1">
-                        <div class="name-review">Bill M</div>
-                        <div class="time-review">March, 2025</div>
-                        <div class="rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-
-                        <div class="desc-review">
-                            <p>
-                                I recently switched to Medica Pharmacy. It was one of the best decisions I have ever made. Everyone is very friendly and helpful. The minute you walk in, everyone
-                            </p> 
-                            <span class="dots">...</span>            
-                            <p class="extra">
-                                takes a moment to greet you. In addition to the friendliness, you are served promptly. Furthermore, your prescription(s) are ready in a very timely manner.
-                                For those of you who remember Big V Pharmacies and the old Ottawa Street Pharmacy; going to Medica is like venturing back in time. You are treated as person not as a number. Reminiscent of a better times.
-                                I think if you were to give Medica a chance; you will be very happy and wish you did it sooner.
-                            </p>
-                            <input type="checkbox" id="read-more-btn-1">
-                            <label for="read-more-btn-1"></label>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="review">
-                    <div class="head-review">
-                        <img src="assets/images/review-person.png" width="100px">
-                    </div>
-
-                    <div class="body-review" id="long2">
-                        <div class="name-review">Rita M</div>
-                        <div class="time-review">Jan, 2025</div>
-                        <div class="rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-
-                        <div class="desc-review">
-                            <p>
-                                Outstanding Pharmacy Team! I cannot say enough good things about the pharmacy team at Medica Pharmacy. Their dedication to ensuring the wellbeing of their patients
-                            </p> 
-                            <span class="dots">...</span>   
-                            <p class="extra">
-                                (especially my mothers care) is truly remarkable. The team consistently goes above and beyond, whether it’s providing clear explanations about prescriptions, suggesting helpful over the counter options or ensuring timely refills with delivery. They are always patient with questions, no matter how big or small, and their ability to simplify complex medical information is invaluable. What sets this team apart is their genuine care. A big, huge thank you to each and everyone at Medica Pharmacy from my entire family.
-                            </p>
-                            <input type="checkbox" id="read-more-btn-2">
-                            <label for="read-more-btn-2"></label>                            
-                        </div>
-                    </div>
+                    <div class="desc-review">
+                        Frank, Amar,Jeremy and the entire staff were professional and compassionate and made us feel very comfortable coming from the states. I cannot say enough good about the service paid to us. Thank you all.
                     </div>
                 </div>
-                <div class="more-reviews">
-                    <a data-i18n="see-more-reviews" target="_blank" href="https://www.google.com/search?sca_esv=10f4dc90a0b84bd0&sxsrf=AE3TifMdAOLHaCNJRr9Y5K7cQae3bGj_WQ:1755273329452&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E_cnr18Cq-OZxeT7Idy6Qgh8z5zZxTfrW21jtzaw1snMxof86_v39A81AuI8ISxZhS-8RCl1gA5qeUGUrhNEbTqtIAMg&q=Medica+Pharmacy+Reviews&sa=X&ved=2ahUKEwi4sKTalo2PAxVTrYkEHYYOBE0Q0bkNegQIHxAE&biw=1528&bih=708&dpr=1.25">
-                        See More Reviews
-                    </a>
+                </div>
+                <div class="review">
+                <div class="head-review">
+                    <img src="assets/images/review-person.png" width="100px">                    
+                </div>
+
+                <div class="body-review" id="long1">
+                    <div class="name-review">Bill M</div>
+                    <div class="time-review">March, 2025</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <div class="desc-review">
+                        <p>
+                            I recently switched to Medica Pharmacy. It was one of the best decisions I have ever made. Everyone is very friendly and helpful. The minute you walk in, everyone
+                        </p> 
+                        <span class="dots">...</span>            
+                        <p class="extra">
+                            takes a moment to greet you. In addition to the friendliness, you are served promptly. Furthermore, your prescription(s) are ready in a very timely manner.
+                            For those of you who remember Big V Pharmacies and the old Ottawa Street Pharmacy; going to Medica is like venturing back in time. You are treated as person not as a number. Reminiscent of a better times.
+                            I think if you were to give Medica a chance; you will be very happy and wish you did it sooner.
+                        </p>
+                        <input type="checkbox" id="read-more-btn-1">
+                        <label for="read-more-btn-1"></label>
+                    </div>
+                </div>
+                </div>
+                <div class="review">
+                <div class="head-review">
+                    <img src="assets/images/review-person.png" width="100px">
+                </div>
+
+                <div class="body-review" id="long2">
+                    <div class="name-review">Rita M</div>
+                    <div class="time-review">Jan, 2025</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <div class="desc-review">
+                        <p>
+                            Outstanding Pharmacy Team! I cannot say enough good things about the pharmacy team at Medica Pharmacy. Their dedication to ensuring the wellbeing of their patients
+                        </p> 
+                        <span class="dots">...</span>   
+                        <p class="extra">
+                            (especially my mothers care) is truly remarkable. The team consistently goes above and beyond, whether it’s providing clear explanations about prescriptions, suggesting helpful over the counter options or ensuring timely refills with delivery. They are always patient with questions, no matter how big or small, and their ability to simplify complex medical information is invaluable. What sets this team apart is their genuine care. A big, huge thank you to each and everyone at Medica Pharmacy from my entire family.
+                        </p>
+                        <input type="checkbox" id="read-more-btn-2">
+                        <label for="read-more-btn-2"></label>                            
+                    </div>
+                </div>
                 </div>
             </div>
-            </section>
-                        
-            <section class="app-promo">
-                
-                <h2 data-i18n="app-promo">Stay connected with Medica Pharmacy, anytime, anywhere!</h2>
+            <div class="more-reviews">
+                <a data-i18n="see-more-reviews" target="_blank" href="https://www.google.com/search?sca_esv=10f4dc90a0b84bd0&sxsrf=AE3TifMdAOLHaCNJRr9Y5K7cQae3bGj_WQ:1755273329452&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E_cnr18Cq-OZxeT7Idy6Qgh8z5zZxTfrW21jtzaw1snMxof86_v39A81AuI8ISxZhS-8RCl1gA5qeUGUrhNEbTqtIAMg&q=Medica+Pharmacy+Reviews&sa=X&ved=2ahUKEwi4sKTalo2PAxVTrYkEHYYOBE0Q0bkNegQIHxAE&biw=1528&bih=708&dpr=1.25">
+                    See More Reviews
+                </a>
+            </div>
+        </div>
+        </section>
+            
+        <!-- fifth section: pharmadvise app promotion -->
+        <section class="app-promo">
+            
+            <h2 data-i18n="app-promo">Stay connected with Medica Pharmacy, anytime, anywhere!</h2>
 
-                <div class="app-promo-content">
-                    <div class="app-images">
-                        <img src="assets/images/app-promo.png" height="250" alt="Medica Pharmacy App Preview">                    
-                    </div> 
+            <div class="app-promo-content">
+                <div class="app-images">
+                    <img src="assets/images/app-promo.png" height="250" alt="Medica Pharmacy App Preview">                    
+                </div> 
 
-                    <div class="how-it-works">
-                        <h2 data-i18n="how-it-works">How it works</h2>
-                        <ol>
-                            <li data-i18n="how-1">Login or continue as a guest</li>
-                            <li data-i18n="how-2">Tap on “Locations” and search for Medica Pharmacy by name or address</li>
-                            <li data-i18n="how-3">Select our pharmacy</li>
-                            <li data-i18n="how-4">Start refilling your prescriptions, submit a new one, or contact us directly through the app</li>
-                        </ol>
-                        <div class="download-btns">
-                            <a target="_blank" href="https://play.google.com/store/apps/details?id=com.cellflare.pharmadvise">
-                                <img src="assets/images/android-download.png" height="60" alt="Download on Google Play">
-                            </a>
-                            <a target="_blank" href="https://itunes.apple.com/us/app/pharmadvise-mobile-app/id1211434183">
-                                <img src="assets/images/apple-download.png" height="61" alt="Download on the App Store">
-                            </a> 
-                        </div>
+                <div class="how-it-works">
+                    <h2 data-i18n="how-it-works">How it works</h2>
+                    <ol>
+                        <li data-i18n="how-1">Login or continue as a guest</li>
+                        <li data-i18n="how-2">Tap on “Locations” and search for Medica Pharmacy by name or address</li>
+                        <li data-i18n="how-3">Select our pharmacy</li>
+                        <li data-i18n="how-4">Start refilling your prescriptions, submit a new one, or contact us directly through the app</li>
+                    </ol>
+                    <div class="download-btns">
+                        <a target="_blank" href="https://play.google.com/store/apps/details?id=com.cellflare.pharmadvise">
+                            <img src="assets/images/android-download.png" height="60" alt="Download on Google Play">
+                        </a>
+                        <a target="_blank" href="https://itunes.apple.com/us/app/pharmadvise-mobile-app/id1211434183">
+                            <img src="assets/images/apple-download.png" height="61" alt="Download on the App Store">
+                        </a> 
                     </div>
                 </div>
-            </section>
-
-        
+            </div>
+        </section>
     </main>
 
     <footer class="footer" id="text">

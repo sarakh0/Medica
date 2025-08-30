@@ -73,6 +73,7 @@
 
         <h1 class="page-title" data-i18n="contact-us-header">Contact Us</h1>
     </header>
+
     <aside class="lang-text-buttons">
         <div class="lang-menu">
             <div class="selected-lang" onclick="toggleElement()">
@@ -97,90 +98,90 @@
         </div> 
     </aside>
 
-    <!-- main content apart from header and footer -->
-    <main>
-        <div id="text">
-            <section class="get-in-touch">
-                <div class="one">
-                    <h3 data-i18n="numbers-opening">For the fastest response, give us a call during our regular business hours:</h3>
-                    <p data-i18n="phone-fax-email"> 
-                        <b>Phone: </b> <a href="tel:+15192557777">(519) 255-7777</a>  
-                        <br>
-                        <b>Fax: </b> (519) 255-7778 
-                        <br>
-                        <b>Email: </b><a href="mailto:medicarxwindsor@gmail.com">medicarxwindsor@gmail.com</a>
-                    </p>
-                </div>
-                <div class="one">
-                <h2 data-i18n="store-hours">Store Hours</h2>
-                    <table>
-                        <tr>
-                            <td data-i18n="mon-fri">Monday - Friday</td>
-                            <td data-i18n="mon-fri-hours">9am - 7pm</td>
-                        </tr>
-                        <tr>
-                            <td data-i18n="sat">Saturday</td>
-                            <td data-i18n="sat-hours">9am - 4pm</td>
-                        </tr>
-                        <tr>
-                            <td data-i18n="sun">Sunday</td>
-                            <td data-i18n="sun-hours">10am - 2pm</td>
-                        </tr>
-                    </table> 
-                </div>
-            </section>
+    <!-- Main content apart from header and footer -->
+    <main id="text">
+        <!-- first section: contact information -->
+        <section class="get-in-touch">
+            <div class="one">
+                <h3 data-i18n="numbers-opening">For the fastest response, give us a call during our regular business hours:</h3>
+                <p data-i18n="phone-fax-email"> 
+                    <b>Phone: </b> <a href="tel:+15192557777">(519) 255-7777</a>  
+                    <br>
+                    <b>Fax: </b> (519) 255-7778 
+                    <br>
+                    <b>Email: </b><a href="mailto:medicarxwindsor@gmail.com">medicarxwindsor@gmail.com</a>
+                </p>
+            </div>
+            <div class="one">
+            <h2 data-i18n="store-hours">Store Hours</h2>
+                <table>
+                    <tr>
+                        <td data-i18n="mon-fri">Monday - Friday</td>
+                        <td data-i18n="mon-fri-hours">9am - 7pm</td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="sat">Saturday</td>
+                        <td data-i18n="sat-hours">9am - 4pm</td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="sun">Sunday</td>
+                        <td data-i18n="sun-hours">10am - 2pm</td>
+                    </tr>
+                </table> 
+            </div>
+        </section>
 
-            <section class="form">
-                <h3 class="preForm" data-i18n="pre-form-message">Reaching out after-hours? Send us an email or complete the contact form below. We’ll get back to you as soon as possible.</h3>
-                <!-- this goes to our email, need to add lots of validation -->
-                <form method="POST" action="php/contact.php" enctype="multipart/form-data" name="EmailForm">
-                    <fieldset>
-                        <legend>Contact Us</legend>
-                        <label data-i18n="contact-label-name">Name</label>
-                        <input type="text" name="name" placeholder="Enter your name" data-i18n-placeholder="contact-placeholder-name" required>
-                        <br>
+        <!-- second section: contact form -->
+        <section class="form">
+            <h3 class="preForm" data-i18n="pre-form-message">Reaching out after-hours? Send us an email or complete the contact form below. We’ll get back to you as soon as possible.</h3>
+            <!-- this goes to our email, need to add lots of validation -->
+            <form method="POST" action="php/contact.php" enctype="multipart/form-data" name="EmailForm">
+                <fieldset>
+                    <legend>Contact Us</legend>
+                    <label data-i18n="contact-label-name">Name</label>
+                    <input type="text" name="name" placeholder="Enter your name" data-i18n-placeholder="contact-placeholder-name" required>
+                    <br>
 
-                        <label data-i18n="contact-label-email">Email</label>
-                        <input type="email" name="email" placeholder="Enter your email" data-i18n-placeholder="contact-placeholder-email" required>
-                        <!-- pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" -->
-                        <br>
+                    <label data-i18n="contact-label-email">Email</label>
+                    <input type="email" name="email" placeholder="Enter your email" data-i18n-placeholder="contact-placeholder-email" required>
+                    <!-- pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" -->
+                    <br>
 
-                        <label data-i18n="contact-label-subject">Subject</label>
-                        <input type="text" name="subject" placeholder="Enter the subject" data-i18n-placeholder="contact-placeholder-subject" required>
-                        <br>
+                    <label data-i18n="contact-label-subject">Subject</label>
+                    <input type="text" name="subject" placeholder="Enter the subject" data-i18n-placeholder="contact-placeholder-subject" required>
+                    <br>
 
-                        <label data-i18n="contact-label-message">Message</label>
-                        <textarea name="message" rows="6" cols="20" placeholder="Write your message" data-i18n-placeholder="contact-placeholder-message" required></textarea>
-                        <br>
+                    <label data-i18n="contact-label-message">Message</label>
+                    <textarea name="message" rows="6" cols="20" placeholder="Write your message" data-i18n-placeholder="contact-placeholder-message" required></textarea>
+                    <br>
 
-                        <label class="file-upload" data-i18n="contact-label-upload">
-                            Upload File(s)
-                            <input type="file" name="attachment[]" multiple class="customFile">
-                        </label>
-                        <div class="g-recaptcha" data-sitekey="6Lf8IoMrAAAAAMdBDIKbS1B-M-S9aP4xgtzUQZ9Q"></div>
-                    </fieldset>
-                    <input class="btn" type="submit" value="Submit" data-i18n="button-send">
-                    <input class="btn" type="reset" value="Reset" data-i18n-value="button-reset">
-                    <p class="hidden success-message"></p>                    
-                </form>
-                <br/>
-            </section>
+                    <label class="file-upload" data-i18n="contact-label-upload">
+                        Upload File(s)
+                        <input type="file" name="attachment[]" multiple class="customFile">
+                    </label>
+                    <div class="g-recaptcha" data-sitekey="6Lf8IoMrAAAAAMdBDIKbS1B-M-S9aP4xgtzUQZ9Q"></div>
+                </fieldset>
+                <input class="btn" type="submit" value="Submit" data-i18n="button-send">
+                <input class="btn" type="reset" value="Reset" data-i18n-value="button-reset">
+                <p class="hidden success-message"></p>                    
+            </form>
+            <br/>
+        </section>
 
-
-            <section class="map-parking">
-                <div class="one">
-                    <h2 data-i18n="visit-our-store">Visit Our Store:</h2>
-                    <p data-i18n="map-desc">Use the map below to find our location:</p>
-                    <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9513.401653211029!2d-83.01891449941385!3d42.316433019633976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x883b2ceb72d646df%3A0x3cb522ed76ea297!2s1210%20Erie%20St%20E%2C%20Windsor%2C%20ON%20N9A%203Z5!5e0!3m2!1sen!2sca!4v1748614702754!5m2!1sen!2sca" 
-                    width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-                <div class="one">
-                    <h2 data-i18n="free-parking">Free Parking Available</h2>
-                    <p data-i18n="free-parking-desc"> Free parking is available for Medica patients and staff. <br> You can access the parking lot behind the bocce courts via the Positano lane and Udine lane alleyways.</p>
-                    <img src="assets/images/parking.JPG" class="parking-img" alt="Medica parking lot" width="500" height="300">
-                </div>
-            </section>
-        </div>
+        <!-- third section: map and parking lot -->
+        <section class="map-parking">
+            <div class="one">
+                <h2 data-i18n="visit-our-store">Visit Our Store:</h2>
+                <p data-i18n="map-desc">Use the map below to find our location:</p>
+                <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9513.401653211029!2d-83.01891449941385!3d42.316433019633976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x883b2ceb72d646df%3A0x3cb522ed76ea297!2s1210%20Erie%20St%20E%2C%20Windsor%2C%20ON%20N9A%203Z5!5e0!3m2!1sen!2sca!4v1748614702754!5m2!1sen!2sca" 
+                width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="one">
+                <h2 data-i18n="free-parking">Free Parking Available</h2>
+                <p data-i18n="free-parking-desc"> Free parking is available for Medica patients and staff. <br> You can access the parking lot behind the bocce courts via the Positano lane and Udine lane alleyways.</p>
+                <img src="assets/images/parking.JPG" class="parking-img" alt="Medica parking lot" width="500" height="300">
+            </div>
+        </section>
     </main>
 
     <footer class="footer" id="text">
