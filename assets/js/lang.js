@@ -1,3 +1,5 @@
+// LANGUAGE SELECTOR
+
 // Function to change language
 async function changeLanguage(lang) {
   setLanguagePreference(lang);
@@ -91,7 +93,7 @@ document.addEventListener("click", function (event) {
 });
 
 
-/* appear on click - drop down menu icon - for mobile */
+/* Appear on click - drop down menu icon - for mobile */
 document.addEventListener('DOMContentLoaded', () => {
   const toggleBtn = document.querySelector('.services-toggle');
   const dropdownMenu = document.getElementById('services-menu');

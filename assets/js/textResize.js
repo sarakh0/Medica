@@ -1,3 +1,5 @@
+// TEXT RESIZING
+
 const resizeBtns = document.querySelectorAll('.text-resize-btn');
 const textContainer = document.getElementById('text');
 

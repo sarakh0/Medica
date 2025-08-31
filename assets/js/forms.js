@@ -1,4 +1,4 @@
-// console.log("form.js loaded");
+// FORM RESPONSES
 
 const forms = document.querySelectorAll("form"); //get all form elements
 

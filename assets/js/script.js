@@ -1,3 +1,5 @@
+// OPEN AND CLOSE SIDE BAR
+
 const navBar = document.querySelector(".nav-bar");
 const openButton = document.getElementById('open-sidebar-button');
 
