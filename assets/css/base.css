@@ -1,4 +1,4 @@
-/* ======= CSS Variables, Base Reset, and Layout ======== */
+/* CSS Variables, Base Reset, and Layout */
 
 :root {
   --primary: #fff;
@@ -31,7 +31,7 @@ button {
   color: var(--green1);
 }
 
-/* Headings */
+/* HEADINGS  */
 h1 {
   font-size: clamp(1.25rem, 3.5vw, 1.75rem); /* min, ideal, max */ 
 }
@@ -47,14 +47,14 @@ h3 {
   font-size: clamp(1.125em, 2.75vw, 1.25em);
 }
 
-/* Body text */
+/* BODY TEXT */
 p, a, .btn, li, td {
   font-size: clamp(0.875em, 2.5vw, 1em);
 }
 
 table, td {
   border: 5px solid var(--primary);
-  border-collapse: collapse;  /***************************************** style table better ********************/
+  border-collapse: collapse; 
   text-align: center;
   margin: 1rem;
 }
@@ -70,14 +70,13 @@ table {
 
 
 
-/* =============== LAYOUT =============== */
+/* LAYOUT */
 
 main {
   background-color: var(--primary);
   color: var(--mainText);
   margin-inline: 4vw;
   margin-block: 1rem;  
-  /* line-height: 2rem; double spaced */
 }
 
 main section { 
@@ -91,7 +90,6 @@ header {
   text-align: center;
 }
 
-/* not sure what im doing here trying to align*/ 
 .lang-text-buttons {
   color: var(--primary);
   display: flex;
@@ -104,8 +102,6 @@ header {
   color: var(--primary);
   padding: 0.5rem;
 }
-
-/************************************************* come back here to edit lang selec and text resize after components **************
 
 /* NAVIGATION BAR */
 
@@ -174,7 +170,6 @@ header {
 }
 
 #open-sidebar-button{
-  /* display: block; */
   display: none;
   background: none;
   border: none;
@@ -184,7 +179,6 @@ header {
 }
 
 #close-sidebar-button{
-  /* display: block; */
   display: none;
   background: none;
   border: none;

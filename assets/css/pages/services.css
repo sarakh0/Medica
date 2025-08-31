@@ -8,7 +8,6 @@
 
 .services-article img {
   display: block;
-  /* max-width: 40%; */
   max-width: 100%;
   height: auto;
   border-radius: 5px;  
@@ -27,7 +26,6 @@
 }
 
 .desc {
-  /* max-width: 50%; */
   max-width: 100%;
 }
 

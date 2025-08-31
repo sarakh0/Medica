@@ -1,4 +1,4 @@
-/* ================= Buttons ================= */
+/*  Buttons  */
 .btn {
   color: var(--primary);
   background-color: var(--green1);
@@ -25,7 +25,8 @@
   background-color: var(--darkGreen);
   color: var(--primary);
 }
-/* ================= Text Resize Buttons ================= */
+
+/*  Text Resize Buttons  */
 .buttons {
   display: flex;
   justify-content: flex-end; /* right */
@@ -59,7 +60,7 @@ h2, h3, p, a,.btn { /* smoother transition through sizes */
   transition: 0.5s ease;
 }
 
-/* ================= Dropdown Menu ================= */
+/*  Dropdown Menu  */
 .drop-down {
   position: absolute;
   top: 100%;
@@ -124,7 +125,7 @@ h2, h3, p, a,.btn { /* smoother transition through sizes */
   display: block;
 }
 
-/* ================= Language Selector ================= */
+/*  Language Selector  */
 .selected-lang {
   cursor: pointer;
   display: flex;
@@ -170,8 +171,22 @@ h2, h3, p, a,.btn { /* smoother transition through sizes */
   background-color: var(--lightTextHover);
 }
 
+.lang-menu.open ul{
+  display: block;
+}
 
-/* Flags beside language - may get rid of these *************************************************************
+.lang-menu.open .dropdown-icon1 {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+.dropdown-icon1 {
+  transition: transform 0.3s ease;
+}
+
+
+/* Flags beside language - no longer using
+
 .lang-menu ul li a:before {
   content: '';
   display: inline-block;
@@ -196,16 +211,3 @@ h2, h3, p, a,.btn { /* smoother transition through sizes */
 .ar:before {
   background-image: url("https://flagsapi.com/AE/flat/32.png");
 } */
-
-.lang-menu.open ul{
-  display: block;
-}
-
-.lang-menu.open .dropdown-icon1 {
-  transform: rotate(180deg);
-  transition: transform 0.3s ease;
-}
-
-.dropdown-icon1 {
-  transition: transform 0.3s ease;
-}

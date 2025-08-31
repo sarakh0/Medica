@@ -1,3 +1,5 @@
+/* arabic style sheet, align items to right side */
+
 body {
     text-align: right;
 }
@@ -20,5 +22,3 @@ ul, ol {
         gap: 2.5rem;
     }
 }
-
-/* fix services drop down */
