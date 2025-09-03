@@ -18,9 +18,9 @@
 
 html, body {
   font-size: 16px; /* now 1rem = 16px */
-  font-family: "Times New Roman", Times, serif;
   max-width: 100vw;
   overflow-x: hidden;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 a,
@@ -48,7 +48,7 @@ h3 {
 
 /* BODY TEXT */
 p, a, .btn, li, td {
-  font-size: clamp(0.875em, 2.5vw, 1em);
+  font-size: clamp(0.875em, 2.5vw, 1.1em);
 }
 
 table, td {
