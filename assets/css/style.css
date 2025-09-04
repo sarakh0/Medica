@@ -1,9 +1,6 @@
 /* BASE */
 @import url('./base.css');
 
-/* LAYOUT */
-@import url('./layout.css');
-
 /* COMPONENTS */
 @import url('./components.css');
 
