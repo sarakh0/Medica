@@ -20,28 +20,27 @@ forms.forEach((form) => {
                 console.log(response);
 
                 if (successStat) {
-                    successStat.textContent = response;
+                    successStat.textContent = response || "Message has been sent succesfully!";
                     successStat.style.color = "green";
+                    successStat.classList.remove('hidden');
                 }
                 form.reset();
+
+                setTimeout(() => {
+                    // successStat.textContent = "";
+                    successStat.classList.add('hidden');
+                }, 30000);
+                successStat.scrollIntoView({ behavior: 'smooth' });
             }
             else {
                 if (successStat) {
                     successStat.textContent = "Error sending message";
                     successStat.style.color = "red";
+                    successStat.classList.remove('hidden');
+
                 }
             }
         }
         xhr.send(formData);
-
-        successStat.classList.remove('hidden');
-        successStat.textContent = "Message has been sent!";
-
-        setTimeout(() => {
-            successStat.textContent = "";
-            successStat.classList.add('hidden');
-        }, 30000);
-
-        successStat.scrollIntoView({ behavior: 'smooth' });
     }
 });

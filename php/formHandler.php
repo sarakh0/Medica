@@ -4,16 +4,16 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-// Load Composer's autoloader (created by composer, not included with PHPMailer)
+// Load Composer's autoloader
 require __DIR__ . '/../vendor/autoload.php';
 
 // Load .env variables
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../'); // Adjust path if needed
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
 // Validate POST request
-if ($_SERVER["REQUEST_METHOD"]=="POST"){
-    $formType = $_POST['form_type'] ?? ''; // get form type from hidden element in HTML, otherwise empty
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $formType = $_POST['form_type'] ?? ''; // get form type from hidden element
 
     // reCAPTCHA validation
     $recaptchaSecret = $_ENV['RECAPTCHA_SECRET'];
@@ -23,28 +23,31 @@ if ($_SERVER["REQUEST_METHOD"]=="POST"){
         exit('Please verify that you are not a robot.');
     }
 
-    $verify = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret={$recaptchaSecret}&response={$recaptchaResponse}");
+    $verify = file_get_contents(
+        "https://www.google.com/recaptcha/api/siteverify?secret={$recaptchaSecret}&response={$recaptchaResponse}"
+    );
     $responseData = json_decode($verify);
 
     if (!$responseData->success) {
         exit('reCAPTCHA verification failed. Please try again.');
     }
 
-    // Create an instance; passing `true` enables exceptions
+    // Create PHPMailer instance
     $mail = new PHPMailer(true);
 
     try {
-        //Server settings, SMPT setup
-        $mail->isSMTP();                                            //Send using SMTP
-        $mail->Host       = $_ENV['MAIL_HOST'];                     //Try Gmail for testing ?????
-        $mail->SMTPAuth   = true;                                   //Enable SMTP authentication
-        $mail->Username   = $_ENV['MAIL_USERNAME'];                 //SMTP username
-        $mail->Password   = $_ENV['MAIL_PASSWORD'];                 //SMTP password
-        $mail->SMTPSecure = $_ENV['MAIL_ENCRYPTION'];               //Enable implicit TLS encryption
-        $mail->Port       = $_ENV['MAIL_PORT'];                     //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+        // SMTP setup
+        $mail->isSMTP();
+        $mail->Host       = $_ENV['MAIL_HOST'];
+        $mail->SMTPAuth   = true;
+        $mail->Username   = $_ENV['MAIL_USERNAME'];
+        $mail->Password   = $_ENV['MAIL_PASSWORD'];
+        $mail->SMTPSecure = $_ENV['MAIL_ENCRYPTION'];
+        $mail->Port       = $_ENV['MAIL_PORT'];
 
-        // Recipients
-        $mail->addAddress($_ENV['MAIL_TO']);            
+        // Recipient
+        $mail->setFrom($_ENV['MAIL_USERNAME'], 'Medica Pharmacy Website');
+        $mail->addAddress($_ENV['MAIL_TO']);
         $mail->isHTML(true);
 
         switch ($formType) {
@@ -53,7 +56,7 @@ if ($_SERVER["REQUEST_METHOD"]=="POST"){
                 $lastname = $_POST['lastname'] ?? '';
                 $phone = $_POST['phonenumber'] ?? '';
                 $dob = $_POST['dob'] ?? '';
-                $pharmName = $_POST['pharmName'] ?? '';                
+                $pharmName = $_POST['pharmName'] ?? '';
                 $currentNum = $_POST['currentNum'] ?? '';
                 $message = $_POST['message'] ?? '';
 
@@ -68,13 +71,17 @@ if ($_SERVER["REQUEST_METHOD"]=="POST"){
                     <p><strong>Comments:</strong> " . nl2br($message) . "</p>
                     <hr>
                     <p>Submitted via the Transfer Form on the Medica Pharmacy website.</p>";
+
+                // reply-To fallback
+                $replyTo = $_POST['email'] ?? $_ENV['MAIL_USERNAME'];
+                $mail->addReplyTo($replyTo, "$firstname $lastname");
                 break;
 
             case 'refill':
                 $firstname = $_POST['firstname'] ?? '';
                 $lastname = $_POST['lastname'] ?? '';
                 $phone = $_POST['phonenumber'] ?? '';
-                $rxnumber = $_POST['rxnumber'] ?? '';
+                $rxnumber = $_POST['rxnumber'] ?? ''; // match HTML
                 $rxname = $_POST['rxname'] ?? '';
                 $message = $_POST['message'] ?? '';
 
@@ -88,18 +95,22 @@ if ($_SERVER["REQUEST_METHOD"]=="POST"){
                     <p><strong>Comments:</strong> " . nl2br($message) . "</p>
                     <hr>
                     <p>Submitted via the Refill Form on the Medica Pharmacy website.</p>";
+
+                // reply-To fallback
+                $replyTo = $_POST['email'] ?? $_ENV['MAIL_USERNAME'];
+                $mail->addReplyTo($replyTo, "$firstname $lastname");
                 break;
 
             default:
                 exit("Invalid form type.");
-        }     
+        }
 
         // Send email
         $mail->send();
-        echo 'Message has been sent succesfully.';
+        echo "Message has been sent succesfully!";
 
     } catch (Exception $e) {
-        echo "Message could not be sent.";
+        echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
     }
 }
 ?>

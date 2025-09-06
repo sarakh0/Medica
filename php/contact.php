@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"]=="POST"){
     try {
         //Server settings
         $mail->isSMTP();                                         //Send using SMTP
-        $mail->Host       = $_ENV['MAIL_HOST'];                  //Try Gmail for testing ?????
+        $mail->Host       = $_ENV['MAIL_HOST'];                  //Host SMTP
         $mail->SMTPAuth   = true;                                //Enable SMTP authentication
         $mail->Username   = $_ENV['MAIL_USERNAME'];              //SMTP username
         $mail->Password   = $_ENV['MAIL_PASSWORD'];              //SMTP password
@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"]=="POST"){
         $mail->Port       = $_ENV['MAIL_PORT'];                  //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
 
         //Recipients
-        $mail->setFrom($email, $name);
+        $mail->setFrom($_ENV['MAIL_USERNAME'], 'Medica Pharmacy Website');
         $mail->addAddress($_ENV['MAIL_TO']);            
         $mail->addReplyTo($email, $name);
 
@@ -88,6 +88,8 @@ if ($_SERVER["REQUEST_METHOD"]=="POST"){
             "This message was sent via the contact form on the medica pharmacy website.";
 
         $mail->send();
+        echo "Message has been sent succesfully!";
+
     } catch (Exception $e) {
         echo "Message could not be sent.";
     }
