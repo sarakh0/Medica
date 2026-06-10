@@ -198,6 +198,10 @@
         max-width: 50%;
     } 
 
+    .fv, .fv-text {
+        padding: 1rem;
+    }
+
     /* SERVIVES PROVIDED PAGE */
     .services-article {
         flex-direction: row;

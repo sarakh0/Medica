@@ -29,6 +29,14 @@ figcaption {
     border-radius: 5px;
 }
 
+.fv {
+    padding-bottom: 0%;
+}
+
+.fv-text {
+    padding-top: 0%;
+}
+
 .bocce {
     gap: clamp(0.5rem, 2vw, 1rem);
 }
